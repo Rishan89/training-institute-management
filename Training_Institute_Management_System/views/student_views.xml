@@ -1,0 +1,99 @@
+
+<odoo>
+    <data>
+        <record id="view_institute_student_list" model="ir.ui.view">
+            <field name="name">institute.student.list</field>
+            <field name="model">institute.student</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="course_id"/>
+                    <field name="batch_id"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+ 
+        <record id="view_institute_student_form" model="ir.ui.view">
+            <field name="name">institute.student.form</field>
+            <field name="model">institute.student</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+
+                        <button name="action_confirm_admission"
+                                type="object"
+                                string="Confirm Admission"
+                                class="btn-primary"
+                                invisible="state != 'draft'"/>
+
+                        <button name="action_mark_completed"
+                                type="object"
+                                string="Mark as Completed"
+                                class="btn-success"
+                                />
+
+                        <button name="action_mark_dropped"
+                                type="object"
+                                string="Drop Student"
+                                class="btn-danger"
+                                />
+
+                        <button name="action_print_certificate"
+                                string="Download Certificate"
+                                type="object"
+                                class="btn-primary"
+                                icon="fa-download"
+                                />
+
+
+                        <field name="state"
+                            widget="statusbar"
+                            statusbar_visible="draft,active,completed,dropped"/>
+
+                    </header>
+
+                    
+
+                    <sheet>
+                        <group>
+                        
+                        
+                        <field name="student_ref" />
+                        <!-- <field name="certificate_no" readonly="1"/> -->
+                        
+
+                            <field name="name"/>
+                            <field name="email"/>
+                            <field name="phone"/>
+                            <field name="admission_date"/>
+                        </group>
+
+                        <group>
+                            <field name="course_id"/>
+                            <field name="batch_id"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_institute_student" model="ir.actions.act_window">
+            <field name="name">Students</field>
+            <field name="res_model">institute.student</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+
+        <menuitem id="menu_institute_root"
+                name="Training Institute"
+                sequence="10"/>
+
+        <menuitem id="menu_institute_student"
+                name="Students"
+                parent="menu_institute_root"
+                action="action_institute_student"
+                sequence="20"/>
+    </data>
+    </odoo>

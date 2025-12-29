@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="seq_student" model="ir.sequence">
+            <field name="name">Student Sequence</field>
+            <field name="code">student.sequence</field>
+            <field name="prefix">STU/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_fee" model="ir.sequence">
+            <field name="name">Fee Receipt</field>
+            <field name="code">fee.receipt.sequence</field>
+            <field name="prefix">FEE/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- <record id="seq_certificate" model="ir.sequence">
+            <field name="name">Certificate</field>
+            <field name="code">certificate.sequence</field>
+            <field name="prefix">CERT/%(year)s/</field>
+            <field name="padding">4</field> 
+        </record>-->
+    </data>
+</odoo>
+

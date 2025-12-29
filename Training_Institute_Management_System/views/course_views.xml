@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+   
+    <record id="view_institute_course_list" model="ir.ui.view">
+        <field name="name">institute.course.list</field>
+        <field name="model">institute.course</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="duration"/>
+                <field name="fee_amount"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+   
+    <record id="view_institute_course_form" model="ir.ui.view">
+        <field name="name">institute.course.form</field>
+        <field name="model">institute.course</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+
+                    <button name="action_activate_course"
+                            type="object"
+                            string="Activate"
+                            class="btn-primary"/>
+
+                    <button name="action_deactivate_course"
+                            type="object"
+                            string="Deactivate"
+                            class="btn-secondary"/>
+
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,active,inactive"/>
+
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="duration"/>
+                        </group>
+
+                        <group>
+                            <field name="fee_amount"/>
+                            <field name="state" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+
+                        <page string="Batches">
+                            <field name="batch_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <!-- <field name="start_date"/> -->
+                                    <!-- <field name="end_date"/> -->
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Students">
+                            <field name="student_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="batch_id"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_institute_course" model="ir.actions.act_window">
+        <field name="name">Courses</field>
+        <field name="res_model">institute.course</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+   
+    <menuitem id="menu_institute_course"
+              name="Courses"
+              parent="menu_institute_root"
+              action="action_institute_course"
+              sequence="10"/>
+
+</odoo>

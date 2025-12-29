@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    
+    <!-- =========================
+         list VIEW
+    ========================== -->
+
+    <record id="view_institute_attendance_list" model="ir.ui.view">
+        <field name="name">institute.attendance.list</field>
+        <field name="model">institute.attendance</field>
+        <field name="arch" type="xml">
+            <list>
+                
+                <field name="date"/>
+                <field name="batch_id"/>
+                <field name="trainer_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- =========================
+         FORM VIEW
+    ========================== -->
+
+    <record id="view_institute_attendance_form" model="ir.ui.view">
+        <field name="name">institute.attendance.form</field>
+        <field name="model">institute.attendance</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm"
+                            string="Confirm"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state == 'confirmed'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+                           
+                            <field name="date"/>
+                        </group>
+
+                        <group>
+                            <field name="course_id"/>
+                            <field name="batch_id"/>
+                            <field name="trainer_id"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Students Attendance">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="student_id"/>
+                                    <field name="status"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    
+    <!-- =========================
+         ACTION
+    ========================== -->
+
+    <record id="action_institute_attendance" model="ir.actions.act_window">
+        <field name="name">Attendance</field>
+        <field name="res_model">institute.attendance</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- =========================
+         MENU
+    ========================== -->
+
+    <menuitem id="menu_institute_attendance"
+              name="Attendance"
+              parent="menu_institute_root"
+              action="action_institute_attendance"
+              sequence="40"/>
+
+</odoo>
